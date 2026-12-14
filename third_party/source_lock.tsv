@@ -1,0 +1,6 @@
+project	repository	ref	upstream_sha	local_measurement
+pcl	https://github.com/PointCloudLibrary/pcl.git	pcl-1.10.0	af3ce2530b7ae8ed083a3515168626c587a5bbcd	Ubuntu libpcl-dev 1.10.0+dfsg-5ubuntu1
+octomap	https://github.com/OctoMap/octomap.git	v1.9.3	UNRESOLVED	Ubuntu liboctomap-dev 1.9.3+dfsg-2
+octomap_mapping	https://github.com/OctoMap/octomap_mapping.git	ros2 (target release 2.0.0 for Foxy)	UNRESOLVED	absent
+moveit2	https://github.com/moveit/moveit2.git	2.2.3	UNRESOLVED	Foxy 2.2.3 package and ROS OctoMap 1.9.8
+nvblox	https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nvblox.git	release-2.1 (audit only)	UNRESOLVED	absent

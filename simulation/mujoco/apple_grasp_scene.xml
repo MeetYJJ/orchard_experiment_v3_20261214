@@ -1,0 +1,45 @@
+<mujoco model="rml63_b_realistic">
+  <compiler angle="degree" coordinate="local" eulerseq="ZYX" meshdir="../../rm_63_b_description/meshes" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual><headlight ambient="0.35 0.35 0.35" diffuse="0.8 0.8 0.8"/></visual>
+  <asset>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1=".16 .16 .16" rgb2=".25 .25 .25" width="512" height="512"/>
+    <material name="floor_mat" texture="floor_tex"/><material name="robot_mat" rgba=".72 .74 .78 1"/>
+    <material name="apple_mat" rgba=".8 .03 .02 1"/><material name="obstacle_mat" rgba=".05 .25 .8 1"/>
+    <mesh name="base_mesh" file="base_link.stl"/><mesh name="link1_mesh" file="Link1.stl"/>
+    <mesh name="link2_mesh" file="Link2.stl"/><mesh name="link3_mesh" file="Link3.stl"/>
+    <mesh name="link4_mesh" file="Link4.stl"/><mesh name="link5_mesh" file="Link5.stl"/><mesh name="link6_mesh" file="Link6.stl"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 2.5" dir="0 0 -1" diffuse="1 1 1"/><geom name="floor" type="plane" size="2 2 .01" material="floor_mat"/>
+    <body name="base_link" pos="0 0 0"><geom type="mesh" mesh="base_mesh" material="robot_mat"/>
+      <body name="Link1" pos="0 0 .172"><joint name="joint1" type="hinge" axis="0 0 1" range="-178 178"/>
+        <geom type="mesh" mesh="link1_mesh" material="robot_mat"/>
+        <body name="Link2" pos="-.086 0 0" euler="-90 -90 0"><joint name="joint2" type="hinge" axis="0 0 1" range="-178 178"/>
+          <geom type="mesh" mesh="link2_mesh" material="robot_mat"/>
+          <body name="Link3" pos=".38 0 -.00030011" euler="0 0 90"><joint name="joint3" type="hinge" axis="0 0 1" range="-178 145"/>
+            <geom type="mesh" mesh="link3_mesh" material="robot_mat"/>
+            <body name="Link4" pos=".067482 -.405 -.00051458" euler="90 0 0"><joint name="joint4" type="hinge" axis="0 0 1" range="-178 178"/>
+              <geom type="mesh" mesh="link4_mesh" material="robot_mat"/>
+              <body name="Link5" pos="0 0 0" euler="90 0 180"><joint name="joint5" type="hinge" axis="0 0 1" range="-178 178"/>
+                <geom type="mesh" mesh="link5_mesh" material="robot_mat"/>
+                <body name="Link6" pos="-.0015175 .115 .00081415" euler="90 0 180"><joint name="joint6" type="hinge" axis="0 0 1" range="-360 360"/>
+                  <geom type="mesh" mesh="link6_mesh" material="robot_mat"/>
+                  <body name="gripper_tcp" pos=".0005 -.005 .158">
+                    <geom name="gripper_body" type="box" size=".035 .035 .045" rgba=".35 .35 .38 1"/>
+                    <body name="finger_left" pos="0 .039 .065"><joint name="finger_left_joint" type="slide" axis="0 1 0" range="-.03 .03"/><geom type="box" size=".008 .008 .055" rgba=".8 .8 .8 1"/></body>
+                    <body name="finger_right" pos="0 -.039 .065"><joint name="finger_right_joint" type="slide" axis="0 1 0" range="-.03 .03"/><geom type="box" size=".008 .008 .055" rgba=".8 .8 .8 1"/></body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="apple" pos=".55 0 .18"><joint name="apple_free" type="free"/><geom name="apple_geom" type="sphere" size=".055" material="apple_mat"/></body>
+    <body name="obstacle_left" pos=".55 .13 .18"><geom name="obstacle_left" type="box" size=".06 .06 .12" material="obstacle_mat"/></body>
+    <body name="obstacle_back" pos=".68 0 .22"><geom name="obstacle_back" type="box" size=".04 .14 .16" material="obstacle_mat"/></body>
+  </worldbody>
+  <keyframe><key name="home" qpos="0 0 0 0 0 2.042 0 0 0 0 0 0 0 0 0"/></keyframe>
+</mujoco>

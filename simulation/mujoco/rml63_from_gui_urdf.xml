@@ -1,0 +1,47 @@
+<mujoco model="rml63_b_from_gui_urdf">
+  <compiler angle="degree" meshdir="../../rm_63_b_description/meshes" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <asset>
+    <mesh name="base_link_mesh" file="base_link.stl"/>
+    <mesh name="Link1_mesh" file="Link1.stl"/>
+    <mesh name="Link2_mesh" file="Link2.stl"/>
+    <mesh name="Link3_mesh" file="Link3.stl"/>
+    <mesh name="Link4_mesh" file="Link4.stl"/>
+    <mesh name="Link5_mesh" file="Link5.stl"/>
+    <mesh name="Link6_mesh" file="Link6.stl"/>
+  </asset>
+  <worldbody>
+    <body name="base_link">
+      <geom type="mesh" mesh="base_link_mesh" contype="0" conaffinity="0"/>
+      <body name="Link1" pos="0.0 0.0 0.172" euler="0 0 0">
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-178.0179869471468 178.0179869471468" />
+        <geom type="mesh" mesh="Link1_mesh" contype="0" conaffinity="0"/>
+        <body name="Link2" pos="-0.086 0.0 0.0" euler="-1.5708 -1.5708 0">
+          <joint name="joint2" type="hinge" axis="0 0 1" range="-178.0179869471468 178.0179869471468" />
+          <geom type="mesh" mesh="Link2_mesh" contype="0" conaffinity="0"/>
+          <body name="Link3" pos="0.38 0.0 -0.00030011" euler="0 0 1.5708">
+            <joint name="joint3" type="hinge" axis="0 0 1" range="-178.0179869471468 145.01561794761136" />
+            <geom type="mesh" mesh="Link3_mesh" contype="0" conaffinity="0"/>
+            <body name="Link4" pos="0.067482 -0.405 -0.00051458" euler="1.5708 0 0">
+              <joint name="joint4" type="hinge" axis="0 0 1" range="-178.0179869471468 178.0179869471468" />
+              <geom type="mesh" mesh="Link4_mesh" contype="0" conaffinity="0"/>
+              <body name="Link5" pos="0.0 0.0 0.0" euler="1.5708 0 3.1416">
+                <joint name="joint5" type="hinge" axis="0 0 1" range="-178.0179869471468 178.0179869471468" />
+                <geom type="mesh" mesh="Link5_mesh" contype="0" conaffinity="0"/>
+                <body name="Link6" pos="-0.0015175 0.115 0.00081415" euler="1.5708 0 3.1416">
+                  <joint name="joint6" type="hinge" axis="0 0 1" range="-359.9893826806963 359.9893826806963" />
+                  <geom type="mesh" mesh="Link6_mesh" contype="0" conaffinity="0"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="gripper_tcp" pos=".0005 -.005 .158">
+      <geom type="box" size=".035 .035 .045" rgba=".35 .35 .38 1"/>
+      <body name="finger_left" pos="0 .039 .065"><joint name="finger_left_joint" type="slide" axis="0 1 0" range="-.03 .03"/><geom type="box" size=".008 .008 .055"/></body>
+      <body name="finger_right" pos="0 -.039 .065"><joint name="finger_right_joint" type="slide" axis="0 1 0" range="-.03 .03"/><geom type="box" size=".008 .008 .055"/></body>
+    </body>
+  </worldbody>
+</mujoco>

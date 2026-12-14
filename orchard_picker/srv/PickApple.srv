@@ -1,0 +1,11 @@
+int32 target_id
+string request_id
+string scene_version
+int32 candidate_id
+string snapshot_id
+---
+bool success
+bool dry_run
+string message
+string[] stages
+float64[] durations_ms

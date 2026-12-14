@@ -1,0 +1,176 @@
+<mujoco model="RealMan RML63-B">
+  <compiler angle="radian" meshdir="assets/rml63b" autolimits="true" inertiafromgeom="false" />
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" />
+  <default>
+    <joint limited="true" damping="1.0" armature="0.01" />
+    <geom contype="1" conaffinity="1" condim="3" friction="0.8 0.1 0.1" rgba="0.72 0.75 0.80 1" />
+    <position kp="1000" kv="30" forcelimited="true" forcerange="-100 100" />
+  </default>
+  <asset>
+    <mesh name="base_link_mesh" file="base_link.stl" />
+    <mesh name="link1_mesh" file="Link1.stl" />
+    <mesh name="link2_mesh" file="Link2.stl" />
+    <mesh name="link3_mesh" file="Link3.stl" />
+    <mesh name="link4_mesh" file="Link4.stl" />
+    <mesh name="link5_mesh" file="Link5.stl" />
+    <mesh name="link6_mesh" file="Link6.stl" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="1 -1 2" dir="-1 1 -2" diffuse="0.8 0.8 0.8" />
+    <geom name="ground" type="plane" pos="0 0 0" size="2 2 0.1" contype="0" conaffinity="0" rgba="0.25 0.28 0.30 1" />
+    <site name="pregrasp_target" type="sphere" pos="0 0 0" size="0.012" rgba="1 0.12 0.08 0.85" />
+    <body name="base_link">
+      <inertial pos="0.0014231 -0.00010179 0.050147" mass="0.66171" fullinertia="0.00099443 0.0010144 0.00067929 0.000003282 -0.0000099962 0.0000012812" />
+      <geom name="base_link_visual_collision" type="mesh" mesh="base_link_mesh" contype="0" conaffinity="0" />
+      <body name="Link1" pos="0 0 0.172" gravcomp="1">
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-3.107 3.107" />
+        <inertial pos="-0.04328 -0.0072256 -0.012694" mass="0.89496" fullinertia="0.00091471 0.0020635 0.0019259 -0.00031043 0.00047836 0.00010298" />
+        <geom name="Link1_visual_collision" type="mesh" mesh="link1_mesh" contype="0" conaffinity="0" />
+        <body name="Link2" pos="-0.086 0 0" quat="0.499998163 -0.500000000 -0.500000000 -0.500001837" gravcomp="1">
+          <joint name="joint2" type="hinge" axis="0 0 1" range="-3.107 3.107" />
+          <inertial pos="0.17388 3.7424e-7 -0.089966" mass="1.5679" fullinertia="0.0009819 0.026358 0.026573 -7.2923e-8 -2.9122e-5 -1.6344e-8" />
+          <geom name="Link2_visual_collision" type="mesh" mesh="link2_mesh" contype="0" conaffinity="0" />
+          <body name="Link3" pos="0.38 0 -0.00030011" quat="0.707105483 0 0 0.707108080" gravcomp="1">
+            <joint name="joint3" type="hinge" axis="0 0 1" range="-3.107 2.531" />
+            <inertial pos="0.035968 -0.020568 -0.0048528" mass="0.67539" fullinertia="0.00076946 0.0010625 0.0012972 0.00039394 -0.00014324 0.00008473" />
+            <geom name="Link3_visual_collision" type="mesh" mesh="link3_mesh" contype="0" conaffinity="0" />
+            <body name="Link4" pos="0.067482 -0.405 -0.00051458" quat="0.707105483 0.707108080 0 0" gravcomp="1">
+              <joint name="joint4" type="hinge" axis="0 0 1" range="-3.107 3.107" />
+              <inertial pos="0.0015198 -0.032762 -0.18294" mass="0.69669" fullinertia="0.007152 0.006707 0.00074654 4.7668e-8 -9.1961e-9 0.0016523" />
+              <geom name="Link4_visual_collision" type="mesh" mesh="link4_mesh" contype="0" conaffinity="0" />
+              <body name="Link5" quat="-0.000002597 -0.000002597 0.707108080 0.707105483" gravcomp="1">
+                <joint name="joint5" type="hinge" axis="0 0 1" range="-3.107 3.107" />
+                <inertial pos="-0.0015183 0.028621 -0.0053972" mass="0.34758" fullinertia="0.00039985 0.00017581 0.00037218 -9.1286e-9 -2.4706e-9 -8.4078e-5" />
+                <geom name="Link5_visual_collision" type="mesh" mesh="link5_mesh" contype="0" conaffinity="0" />
+                <body name="Link6" pos="-0.0015175 0.115 0.00081415" quat="-0.000002597 -0.000002597 0.707108080 0.707105483" gravcomp="1">
+                  <joint name="joint6" type="hinge" axis="0 0 1" range="-6.283 6.283" />
+                  <inertial pos="-0.00081936 -1.3347e-5 -0.012683" mass="0.064801" fullinertia="2.1019e-5 1.7986e-5 3.1728e-5 -2.2879e-8 2.4491e-8 1.0159e-8" />
+                  <geom name="Link6_visual_collision" type="mesh" mesh="link6_mesh" contype="0" conaffinity="0" />
+                  <site name="robot_end" pos="0 0 0.010" size="0.008" rgba="0.1 0.9 0.2 1" />
+                  <!-- Distal face midpoint for symmetric jaw travel. The axes follow robot_end. -->
+                  <site name="gripper_fingertip_midpoint" pos="0 0 0.158" size=".004" rgba="1 .6 0 1" />
+                  <body name="gripper_mount" pos="0 0 0" quat="0.9646918843415003 0 0 -0.263381032509263">
+                    <geom name="gripper_body" type="box" pos="0 0 0.045" size="0.0205 0.0125 0.045" rgba=".35 .35 .38 1" contype="0" conaffinity="0" />
+                    <geom name="gripper_transmission" type="box" pos="0 0 0.099" size="0.043 0.0125 0.009" rgba=".45 .45 .48 1" contype="0" conaffinity="0" />
+                    <body name="finger_left" pos="0.0395 0 0.132975">
+                      <inertial pos="0 0 0" mass=".05" diaginertia="0.00001304 0.00001070 0.00000287" />
+                      <joint name="finger_left_joint" type="slide" axis="1 0 0" range="-0.0355 0" />
+                      <geom name="finger_left_geom" type="box" size=".004 .0125 .025025" rgba=".8 .8 .8 1" contype="0" conaffinity="0" />
+                      <geom name="finger_left_geom_collision" type="box" size=".004 .0125 .025025" rgba="1 .4 0 .25" contype="1" conaffinity="1" group="3" />
+                    </body>
+                    <body name="finger_right" pos="-0.0395 0 0.132975">
+                      <inertial pos="0 0 0" mass=".05" diaginertia="0.00001304 0.00001070 0.00000287" />
+                      <joint name="finger_right_joint" type="slide" axis="-1 0 0" range="-0.0355 0" />
+                      <geom name="finger_right_geom" type="box" size=".004 .0125 .025025" rgba=".8 .8 .8 1" contype="0" conaffinity="0" />
+                      <geom name="finger_right_geom_collision" type="box" size=".004 .0125 .025025" rgba="1 .4 0 .25" contype="1" conaffinity="1" group="3" />
+                    </body>
+                    <site name="gripper_tip_center" pos="0 0 .132975" size=".004" rgba="1 .6 0 0" />
+                    <geom name="gripper_body_collision" type="box" pos="0 0 0.045" size="0.0205 0.0125 0.045" rgba="1 .4 0 .25" contype="1" conaffinity="1" group="3" />
+                    <geom name="gripper_transmission_collision" type="box" pos="0 0 0.099" size="0.043 0.0125 0.009" rgba="1 .4 0 .25" contype="1" conaffinity="1" group="3" />
+                  </body>
+                  <geom name="Link6_collision_0" type="cylinder" pos="5.201343446969986e-05 -1.1175870895385742e-08 -0.025374999205023063" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.03155179134238699 0.00662499996051191" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+                  <geom name="Link6_collision_1" type="cylinder" pos="-0.005293214025026289 1.1274591088294983e-05 -0.018124999283999244" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.039643878756763076 0.00662499996051191" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+                  <geom name="Link6_collision_2" type="cylinder" pos="-0.005272506450469129 1.093931496143341e-05 -0.010874999362975424" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.03964400515086188 0.00662499996051191" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+                  <geom name="Link6_collision_3" type="cylinder" pos="2.9802322387695312e-08 1.648451070267523e-05 -0.003624999441951604" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.0399683466564925 0.00662499996051191" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+                </body>
+                <geom name="Link5_collision_0" type="cylinder" pos="-0.0015000881132739962 -0.017500298842787743 -0.009173914404287888" quat="-0.5 0.5 0.5 0.5" size="0.050639114529450274 0.014499994620680808" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+                <geom name="Link5_collision_1" type="cylinder" pos="-0.00151731725782156 0.005499690398573873 -0.008835686099750266" quat="-0.5 0.5 0.5 0.5" size="0.051320005732073085 0.014499994620680808" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+                <geom name="Link5_collision_2" type="cylinder" pos="-0.0015158291142963118 0.028499679639935487 -0.008925262791636735" quat="-0.5 0.5 0.5 0.5" size="0.04808996830945909 0.014499994620680804" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+                <geom name="Link5_collision_3" type="cylinder" pos="-0.0015175156291433994 0.0514996688812971 0.0008135680187798758" quat="-0.5 0.5 0.5 0.5" size="0.03150181969911826 0.014499994620680811" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+                <geom name="Link5_collision_4" type="cylinder" pos="-0.0015175121082191753 0.07449965812265873 0.0008139306941228365" quat="-0.5 0.5 0.5 0.5" size="0.03150021564472095 0.014499994620680811" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              </body>
+              <geom name="Link4_collision_0" type="cylinder" pos="0.0015178155153989792 0.0005011068343693838 -0.31000997858742874" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.03772332852807958 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_1" type="cylinder" pos="0.0015178292148755844 -0.0009140046436768683 -0.2866299819201231" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.03909792134316791 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_2" type="cylinder" pos="0.0015325970752349087 -0.005022769039773608 -0.2632499852528175" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.040128351624835766 0.014689998333652834" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_3" type="cylinder" pos="0.0015178173416495397 -0.01432227718877053 -0.23986998858551184" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.03806789391441321 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_4" type="cylinder" pos="0.0015178157523566757 -0.02637316895793109 -0.21648999191820623" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.03425940361618264 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_5" type="cylinder" pos="0.0015178155153989792 -0.03812792510939501 -0.1931099952509006" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.03173809660720942 0.01468999833365282" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_6" type="cylinder" pos="0.0015178171349464493 -0.04846485700404268 -0.16972999858359494" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.030062303564100414 0.01468999833365282" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_7" type="cylinder" pos="0.0015178170267584126 -0.057152481584243346 -0.14635000191628933" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.028839392584910542 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_8" type="cylinder" pos="0.0015178164467215538 -0.06368940831813019 -0.12297000524898372" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.028017755697769785 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_9" type="cylinder" pos="0.0015178155153989792 -0.06814147114433729 -0.09959000858167809" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.027785440641527173 0.01468999833365282" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_10" type="cylinder" pos="0.0015178160322148766 -0.07090512115162621 -0.07621001191437245" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.0282283559140858 0.01468999833365282" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_11" type="cylinder" pos="0.0015178156645752304 -0.07163649537840219 -0.05283001524706682" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.029513311676652148 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_12" type="cylinder" pos="0.0015178155153989792 -0.06905727460980415 -0.029450018579761206" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.0342491044759852 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_13" type="cylinder" pos="0.0015088971704244614 -0.06904292023572092 -0.006070021912455564" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.03894897334602764 0.014689998333652834" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+              <geom name="Link4_collision_14" type="cylinder" pos="0.0015216967909718812 -0.06798836988928744 0.017309974754850077" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.037872512190489385 0.014689998333652806" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+            </body>
+            <geom name="Link3_collision_0" type="cylinder" pos="0.0971024722070485 -0.07123848679021831 -0.002244263819129997" quat="-0.3388118859012393 -0.29688634804922415 0.5883809760292062 0.671470646686033" size="0.045930494017486945 0.014924575567584236" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+            <geom name="Link3_collision_1" type="cylinder" pos="0.08137862498243127 -0.052425411037698245 -0.0004904888893580817" quat="-0.3388118859012393 -0.29688634804922415 0.5883809760292062 0.671470646686033" size="0.05586416042253778 0.014924575567584236" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+            <geom name="Link3_collision_2" type="cylinder" pos="0.06216227937188457 -0.03811865059524797 0.00026751110475996015" quat="-0.3388118859012393 -0.29688634804922415 0.5883809760292062 0.671470646686033" size="0.05618942728575858 0.014924575567584242" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+            <geom name="Link3_collision_3" type="cylinder" pos="0.04720774894401502 -0.016027320029937592 -0.008009613047102928" quat="-0.3388118859012393 -0.29688634804922415 0.5883809760292062 0.671470646686033" size="0.05968842590054422 0.014924575567584236" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+            <geom name="Link3_collision_4" type="cylinder" pos="0.021598718387577327 -0.009832601420863299 -0.00968571627260769" quat="-0.3388118859012393 -0.29688634804922415 0.5883809760292062 0.671470646686033" size="0.06194274452776662 0.014924575567584236" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+            <geom name="Link3_collision_5" type="cylinder" pos="0.0005700216799959906 0.0019596546779108064 -0.008654895149508412" quat="-0.3388118859012393 -0.29688634804922415 0.5883809760292062 0.671470646686033" size="0.05939005348568446 0.014924575567584242" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+            <geom name="Link3_collision_6" type="cylinder" pos="-0.019514872342369295 0.014983244239057957 -0.007415790015954844" quat="-0.3388118859012393 -0.29688634804922415 0.5883809760292062 0.671470646686033" size="0.05543082958878487 0.014924575567584232" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          </body>
+          <geom name="Link2_collision_0" type="cylinder" pos="0.404257692890227 -4.659619034863302e-05 -0.08148329586793668" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04813432455475493 0.015061705863448818" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_1" type="cylinder" pos="0.38015208299231584 -6.963117652297251e-06 -0.08328813760516575" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.05114965491003241 0.015061705863448845" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_2" type="cylinder" pos="0.3560328612905869 -1.2393657643350958e-06 -0.08381118375024299" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.049439729166466044 0.015061705863448818" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_3" type="cylinder" pos="0.3319380196894561 2.144548711759412e-05 -0.08663227403488273" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.042048404933976796 0.015061705863448845" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_4" type="cylinder" pos="0.30787773926179013 -5.966371435920956e-06 -0.09271482665232067" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04060757449342119 0.015061705863448818" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_5" type="cylinder" pos="0.28376412707510246 -5.9672649699419946e-06 -0.09376710841030704" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04059049866475476 0.015061705863448845" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_6" type="cylinder" pos="0.259646548739066 -6.03195313572909e-06 -0.09444540814841826" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04065821230739764 0.015061705863448818" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_7" type="cylinder" pos="0.23552543645964386 -6.031720940028609e-06 -0.09479047389480495" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04079866430512637 0.015061705863448831" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_8" type="cylinder" pos="0.21140381044109885 -6.031488744324675e-06 -0.09508709697294415" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04094534533151586 0.015061705863448831" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_9" type="cylinder" pos="0.18728147529511688 -6.058557198239591e-06 -0.09531685476423629" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04112044101377716 0.015061705863448831" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_10" type="cylinder" pos="0.16315918020304673 -6.059877342706248e-06 -0.09555038810496032" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04130256278814118 0.015061705863448831" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_11" type="cylinder" pos="0.13903610580277784 -6.0611974871763594e-06 -0.0957104371287365" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04149479256071441 0.015061705863448818" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_12" type="cylinder" pos="0.11491138417906614 -6.3617455733738325e-06 -0.0957151775563359" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04202017909997825 0.015061705863448845" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_13" type="cylinder" pos="0.09078554174869345 -6.3669620963608554e-06 -0.09561421733141623" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04258614889382117 0.015061705863448818" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_14" type="cylinder" pos="0.06664720441852384 -7.130027544383756e-06 -0.0943350977802975" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04379420745228003 0.015061705863448845" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_15" type="cylinder" pos="0.042445964971225686 -7.171215411566981e-06 -0.08712463084709612" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.04899021976690545 0.015061705863448818" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_16" type="cylinder" pos="0.018322524880482725 -3.8054931611678704e-06 -0.08725002657237645" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.05773668146684877 0.015061705863448818" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_17" type="cylinder" pos="-0.005805853263162055 7.283537221530183e-06 -0.08690940036334212" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.05802397065047788 0.015061705863448845" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+          <geom name="Link2_collision_18" type="cylinder" pos="-0.029950926691948872 5.330907080933473e-05 -0.08499273207117806" quat="0.7033475063104576 -0.00018914773264157338 -0.7108461247317924 -0.0001911642986485818" size="0.053177905587581585 0.015061705863448828" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+        </body>
+        <geom name="Link1_collision_0" type="cylinder" pos="0.035311538456362306 0.0017450654129483373 -0.028351545273035034" quat="0.7573615890440447 0.021718583184969477 -0.6523662695509677 0.018707670546369546" size="0.05614253468404389 0.014362386016928734" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+        <geom name="Link1_collision_1" type="cylinder" pos="0.012936524699465927 0.0005673767900220079 -0.02452784377155357" quat="0.7573615890440447 0.021718583184969477 -0.6523662695509677 0.018707670546369546" size="0.06169552132579379 0.014362386016928734" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+        <geom name="Link1_collision_2" type="cylinder" pos="-0.00974093084103853 -0.0008174594047946778 -0.022803524862949412" quat="0.7573615890440447 0.021718583184969477 -0.6523662695509677 0.018707670546369546" size="0.06062982698035564 0.01436238601692873" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+        <geom name="Link1_collision_3" type="cylinder" pos="-0.03205782662017756 -0.0031164895688259335 -0.019026326280096165" quat="0.7573615890440447 0.021718583184969477 -0.6523662695509677 0.018707670546369546" size="0.05747847624658553 0.014362386016928737" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+        <geom name="Link1_collision_4" type="cylinder" pos="-0.05281280014073976 -0.01015317714230485 -0.006657421772818989" quat="0.7573615890440447 0.021718583184969477 -0.6523662695509677 0.018707670546369546" size="0.05672351527586893 0.014362386016928741" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+        <geom name="Link1_collision_5" type="cylinder" pos="-0.0750537482522278 -0.011111042787239126 -0.0018535135978067956" quat="0.7573615890440447 0.021718583184969477 -0.6523662695509677 0.018707670546369546" size="0.06058582413041438 0.014362386016928724" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+        <geom name="Link1_collision_6" type="cylinder" pos="-0.09751844774515461 -0.011799254523309651 0.0015611057392200002" quat="0.7573615890440447 0.021718583184969477 -0.6523662695509677 0.018707670546369546" size="0.06096112811922082 0.014362386016928737" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+        <geom name="Link1_collision_7" type="cylinder" pos="-0.1198653785432655 -0.014259164507311786 0.005075450763473895" quat="0.7573615890440447 0.021718583184969477 -0.6523662695509677 0.018707670546369546" size="0.055278320424144385 0.014362386016928737" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+      </body>
+      <geom name="base_link_collision_0" type="cylinder" pos="-0.0037499964237213135 5.587935447692871e-09 0.011129999905275006" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.06132934566748798 0.014129999905885732" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+      <geom name="base_link_collision_1" type="cylinder" pos="0.0015292791987924319 1.2247891867378513e-09 0.03338999971704647" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.05709262651316299 0.014129999905885732" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+      <geom name="base_link_collision_2" type="cylinder" pos="0.008750000968575478 9.492230120044035e-05 0.05564999952881794" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.05693536348590924 0.014129999905885739" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+      <geom name="base_link_collision_3" type="cylinder" pos="0.009731406345963478 6.147864070040962e-05 0.07790999934058941" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.057032138926614524 0.014129999905885728" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+      <geom name="base_link_collision_4" type="cylinder" pos="0.009188977978320374 2.8034980200378895e-05 0.10016999915236088" quat="0.7071067811865476 -0.0 0.0 -0.7071067811865475" size="0.05644304425250729 0.014129999905885735" group="3" rgba="1 .4 0 .25" contype="1" conaffinity="1" margin="0" />
+    </body>
+    <body name="apple" pos="0.55 0 0.18">
+      <inertial pos="0 0 0" mass="0.18" diaginertia="0.0002178 0.0002178 0.0002178" />
+      <joint name="apple_free" type="free" />
+      <geom name="apple_geom" type="sphere" size="0.055" rgba="0.8 0.03 0.02 1" contype="0" conaffinity="0" />
+      <geom name="apple_geom_collision" type="sphere" size="0.055" rgba="1 .4 0 .25" contype="1" conaffinity="1" group="3" />
+    </body>
+    <body name="obstacle_left" pos="0.55 0.13 0.18">
+      <geom name="obstacle_left" type="box" size="0.06 0.06 0.12" rgba="0.05 0.25 0.8 1" contype="0" conaffinity="0" />
+      <geom name="obstacle_left_collision" type="box" size="0.06 0.06 0.12" rgba="1 .4 0 .25" contype="1" conaffinity="1" group="3" />
+    </body>
+    <body name="obstacle_back" pos="0.68 0 0.22">
+      <geom name="obstacle_back" type="box" size="0.04 0.14 0.16" rgba="0.05 0.25 0.8 1" contype="0" conaffinity="0" />
+      <geom name="obstacle_back_collision" type="box" size="0.04 0.14 0.16" rgba="1 .4 0 .25" contype="1" conaffinity="1" group="3" />
+    </body>
+    <geom name="ground_collision" type="plane" pos="0 0 0" size="2 2 0.1" contype="1" conaffinity="1" rgba="1 .4 0 .25" group="3" />
+  </worldbody>
+  <contact>
+    <exclude body1="base_link" body2="Link1" />
+    <exclude body1="Link1" body2="Link2" />
+    <exclude body1="Link2" body2="Link3" />
+    <exclude body1="Link3" body2="Link4" />
+    <exclude body1="Link4" body2="Link5" />
+    <exclude body1="Link5" body2="Link6" />
+    <exclude body1="Link6" body2="gripper_mount" />
+    <exclude body1="gripper_mount" body2="finger_left" />
+    <exclude body1="gripper_mount" body2="finger_right" />
+  </contact>
+  <actuator>
+    <position name="position_joint1" joint="joint1" ctrlrange="-3.107 3.107" />
+    <position name="position_joint2" joint="joint2" ctrlrange="-3.107 3.107" />
+    <position name="position_joint3" joint="joint3" ctrlrange="-3.107 2.531" />
+    <position name="position_joint4" joint="joint4" ctrlrange="-3.107 3.107" />
+    <position name="position_joint5" joint="joint5" ctrlrange="-3.107 3.107" />
+    <position name="position_joint6" joint="joint6" ctrlrange="-6.283 6.283" />
+  </actuator>
+</mujoco>

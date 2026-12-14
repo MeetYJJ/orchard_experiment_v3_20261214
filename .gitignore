@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# ROS2 generated files
+build/
+install/
+log/
+
+# Runtime and generated reports
+runtime/
+reports/
+
+# Temporary files
+*.log
+*.bak*
+*.tmp
+
+# Experiment data
+*.npz
+*.npy
+*.bag
+*.mcap
+*.db3
+
+# Virtual environments
+.venv/
+venv/
